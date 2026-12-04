@@ -1,5 +1,7 @@
 """Use ATH-MaaS's pinned OvisOCR3 model-card settings for independent image requests."""
 import json
+import os
+import sysconfig
 from pathlib import Path
 import time
 
@@ -10,8 +12,45 @@ TASKS = ("document_markdown", "chart_parsing", "figure_captioning", "formula_rec
          "document_structured", "document_layout")
 
 
+def activate_local_toolchain():
+    """Expose the CUDA compiler, link library and Ninja from this interpreter."""
+    import hashlib
+
+    scripts = Path(sysconfig.get_path("scripts"))
+    bundled = Path(sysconfig.get_path("purelib")) / "nvidia" / "cu13"
+    tool_paths = [str(scripts)]
+    if (bundled / "bin" / "nvcc").is_file():
+        cuda = Path(os.environ.setdefault("CUDA_HOME", str(bundled))).resolve()
+        tool_paths.append(str(cuda / "bin"))
+        lib = cuda / "lib"
+        runtime = lib / "libcudart.so.13"
+        if runtime.is_file() and not (lib / "libcudart.so").exists():
+            # NVIDIA's wheel contains the versioned runtime. An ordinary -lcudart
+            # link (used by FlashInfer) also needs the development filename.
+            cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+            key = hashlib.sha256(os.fsencode(cuda)).hexdigest()[:16]
+            linker = cache / "ovisocr3" / "toolchains" / key
+            linker.mkdir(parents=True, exist_ok=True)
+            link = linker / "libcudart.so"
+            try:
+                link.symlink_to(runtime)
+            except FileExistsError:
+                if not link.is_symlink() or link.resolve() != runtime:
+                    raise RuntimeError(f"Unexpected CUDA link at {link}")
+            prepend_env("LIBRARY_PATH", [str(linker), str(lib)])
+        if lib.is_dir():
+            prepend_env("LD_LIBRARY_PATH", [str(lib)])
+    prepend_env("PATH", tool_paths)
+
+
+def prepend_env(name, paths):
+    existing = os.environ.get(name, "").split(os.pathsep)
+    os.environ[name] = os.pathsep.join(dict.fromkeys(p for p in [*paths, *existing] if p))
+
+
 class Recognizer:
     def __init__(self, model_dir):
+        activate_local_toolchain()
         from vllm import LLM, SamplingParams
         from importlib.metadata import version
         if version("vllm") != SETTINGS["vllm"]:

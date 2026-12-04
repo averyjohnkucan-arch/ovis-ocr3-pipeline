@@ -4,7 +4,7 @@ Convert a local PDF or image to Markdown with a persistent worker or a command-l
 
 ## Install and convert
 
-Use Linux x86-64, Python 3.12 with venv, a C and C++ build toolchain, a CUDA-compatible NVIDIA GPU and driver, and an internet connection for first setup. The reference machine has a 24 GB RTX PRO 5000 Blackwell Laptop GPU. The model file alone is 1,706,030,528 bytes. The PyTorch, CUDA and vLLM packages require additional disk space and may take longer to download than the weights.
+Use Linux x86-64, Python 3.12 with venv, a C and C++ build toolchain, a CUDA-compatible NVIDIA GPU and driver, and an internet connection for first setup. The reference machine has a 24 GB RTX PRO 5000 Blackwell Laptop GPU. The Linux lock pins the CUDA 13.0 compiler, runtime headers, CRT and NVVM used by FlashInfer's first-start build. The worker locates the compiler and Ninja in its own virtual environment. The model file alone is 1,706,030,528 bytes. The PyTorch, CUDA and vLLM packages require additional disk space and may take longer to download than the weights.
 
 ```sh
 git clone --branch v0.1.0 https://github.com/averyjohnkucan-arch/ovis-ocr3-pipeline.git
@@ -27,10 +27,10 @@ Document Markdown uses the upstream task prompt. Simple visible typeset text, co
 "$ocr" convert chart.png --task figure_captioning -o figure-caption.json
 ```
 
-Chart parsing asks for data in the upstream chart schema. Figure captioning asks for structured visual descriptions. A description alone does not establish that a chart's numbers were recovered. Both tasks use the same installed model. Raw model text is available in the sidecar for inspection. `--keep-image-tags` preserves upstream image references in Markdown and the `figures` field exposes their source-page coordinates. The converter does not generate image files from those references. [Upstream task definitions](https://huggingface.co/ATH-MaaS/OvisOCR3/tree/5b252386ba615bd464a5a26597560eaba87dae5c/prompts)
+Chart parsing asks for data in the upstream chart schema. Figure captioning asks for structured visual descriptions. The chart test checks each numeric value against its category label. Both tasks use the same installed model. Raw model text is available in the sidecar for inspection. `--keep-image-tags` preserves upstream image references in Markdown and the `figures` field exposes their source-page coordinates. The coordinates locate regions in the original page image. [Upstream task definitions](https://huggingface.co/ATH-MaaS/OvisOCR3/tree/5b252386ba615bd464a5a26597560eaba87dae5c/prompts)
 
 ## Develop and verify
 
-Run `python -m unittest discover -s tests` from this directory with the release dependencies installed. The tests exercise native/scanned page handling, resume identity, Markdown cleanup and linked model installation. Use the fixture above for an actual GPU inference check. Compare changes against the registered matched pages and held-out split. [Benchmark handoff](benchmarks/README.md)
+Run `python -m unittest discover -s tests` from this directory with the release dependencies installed. The tests exercise native/scanned page handling, worker error recovery, resume identity, Markdown cleanup and linked model installation. Use the fixture above for an actual GPU inference check. Compare changes against the registered matched pages and held-out split. [Benchmark handoff](benchmarks/README.md)
 
 The fork and model are Apache-2.0. Runtime dependencies retain their own licenses. PyMuPDF offers AGPL and commercial licensing, which matters when redistributing it in a downstream product. [License](LICENSE) · [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html#license)
