@@ -31,7 +31,9 @@ class HostProtocol(unittest.TestCase):
             )
             error, valid = [json.loads(line) for line in run.stdout.splitlines()]
             self.assertEqual((error["id"], error["status"]), ("bad", "error"))
-            self.assertEqual((valid["id"], valid["status"], valid["native_pages"]), ("valid", "complete", 1))
+            self.assertEqual(
+                (valid["id"], valid["status"], valid["native_pages"]), ("valid", "complete", 1)
+            )
             self.assertIn("Tuesday", valid["markdown"])
             self.assertEqual(valid["model_startup_seconds"], 0)
             self.assertEqual(valid["page_results"][0]["text"].strip(), valid["markdown"].strip())

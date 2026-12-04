@@ -1,4 +1,5 @@
 """Install the release model from GitHub and verify every upstream model file."""
+
 import fcntl
 import hashlib
 from http.client import HTTPException
@@ -14,7 +15,9 @@ import urllib.request
 
 MANIFEST = json.loads(Path(__file__).with_name("model-assets.json").read_bytes())
 RELEASE = f"https://github.com/{MANIFEST['repo']}/releases/download/{MANIFEST['tag']}"
-DEFAULT = Path(os.environ.get("OVIS_OCR3_MODEL_DIR", Path.home() / ".cache/ovisocr3" / MANIFEST["revision"]))
+DEFAULT = Path(
+    os.environ.get("OVIS_OCR3_MODEL_DIR", Path.home() / ".cache/ovisocr3" / MANIFEST["revision"])
+)
 
 
 def digest(path, algorithm="sha256"):
@@ -34,8 +37,10 @@ def download(spec, destination, offset, event):
         sha = hashlib.sha256()
         received = 0
         try:
-            req = urllib.request.Request(f"{RELEASE}/{quote(spec['name'])}?download=1&attempt={attempt}",
-                                         headers={"User-Agent":"ovisocr3-pipeline/0.1"})
+            req = urllib.request.Request(
+                f"{RELEASE}/{quote(spec['name'])}?download=1&attempt={attempt}",
+                headers={"User-Agent": "ovisocr3-pipeline/0.1"},
+            )
             with urllib.request.urlopen(req, timeout=120) as response:
                 while chunk := response.read(128 * 1024):
                     destination.write(chunk)
@@ -54,14 +59,14 @@ def download(spec, destination, offset, event):
             destination.truncate(offset)
             if attempt == 3:
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(2**attempt)
 
 
 def install_support(root, event):
     spec = MANIFEST["support"]
     if all(valid(root / f["path"], f) for f in spec["files"]):
         return
-    expected = {r["path"]:r for r in spec["files"]}
+    expected = {r["path"]: r for r in spec["files"]}
     with tempfile.TemporaryDirectory(dir=root, prefix=".support-") as tmp:
         scratch = Path(tmp)
         archive = scratch / "support.tar.gz"
@@ -106,7 +111,10 @@ def install(root=DEFAULT, event=print):
                     offset = part["offset"]
                     file.seek(offset)
                     cached = file.read(part["bytes"])
-                    if len(cached) == part["bytes"] and hashlib.sha256(cached).hexdigest() == part["sha256"]:
+                    if (
+                        len(cached) == part["bytes"]
+                        and hashlib.sha256(cached).hexdigest() == part["sha256"]
+                    ):
                         continue
                     del cached
                     download(part, file, offset, event)
@@ -117,10 +125,15 @@ def install(root=DEFAULT, event=print):
                 raise ValueError("The assembled model failed its upstream SHA-256")
             partial.replace(target)
         install_support(root, event)
-        receipt = {"revision":MANIFEST["revision"],"model_sha256":weight["sha256"],
-                   "model_md5_local":digest(target,"md5"),"model_bytes":weight["bytes"],"release":MANIFEST["tag"]}
-        with tempfile.NamedTemporaryFile(dir=root,mode="w",delete=False) as f:
-            json.dump(receipt,f,indent=2)
+        receipt = {
+            "revision": MANIFEST["revision"],
+            "model_sha256": weight["sha256"],
+            "model_md5_local": digest(target, "md5"),
+            "model_bytes": weight["bytes"],
+            "release": MANIFEST["tag"],
+        }
+        with tempfile.NamedTemporaryFile(dir=root, mode="w", delete=False) as f:
+            json.dump(receipt, f, indent=2)
             receipt_name = f.name
         os.replace(receipt_name, root / "ovisocr3-installed.json")
         return receipt

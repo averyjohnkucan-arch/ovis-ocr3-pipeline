@@ -8,7 +8,7 @@ The frozen OXR roster covers 100 distinct OmniDocBench v1.6 source images. Each 
 
 **OCR2** refers to the two recorded original BF16 runs on this same roster, hardware and evaluator. They used the earlier model at revision `cbdede82e048659b83310476ff807da825f8fe78`. One warmup receipt precedes timing. Cold service startup is reported separately. Throughput divides completed pages by total wall time, including time spent on incomplete pages.
 
-To repeat the literal A control, install the released worker and the registered dataset. Use a small independent page for warmup, and start the run with the following command.
+To acquire the data, run `python pipeline/benchmarks/prepare_cohort.py /data/omnidoc subset.json`. It downloads the registered images and source annotations and verifies their SHA-256 values. An existing dataset can be reused. To repeat the literal A control, install the released worker. Use a small independent page for warmup, and start the run with the following command.
 
 ```sh
 python pipeline/benchmarks/run_card.py /data/omnidoc /data/ovis3 /tmp/ovis-run --warmup /data/warmup.png
