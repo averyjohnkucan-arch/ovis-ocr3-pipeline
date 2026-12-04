@@ -1,0 +1,33 @@
+{
+  "model_repository": "ATH-MaaS/OvisOCR3",
+  "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+  "weight_sha256": "aa2311c6b22b07cf3afe9aac6e8bcb02a2b19dd8671b2a91d0b144071577e600",
+  "vllm": "0.22.1",
+  "LLM": {
+    "tensor_parallel_size": 1,
+    "gpu_memory_utilization": 0.8,
+    "gdn_prefill_backend": "triton",
+    "limit_mm_per_prompt": {
+      "image": 2
+    }
+  },
+  "sampling": {
+    "max_tokens": 16384,
+    "temperature": 0.0
+  },
+  "chat_template": {
+    "tokenize": false,
+    "add_generation_prompt": true,
+    "enable_thinking": false
+  },
+  "processor": {
+    "images_kwargs": {
+      "min_pixels": 200704,
+      "max_pixels": 8294400
+    }
+  },
+  "markdown_prompt": "prompts/document_markdown.txt",
+  "input": "RGB",
+  "postprocessing": "strip, filter image-tag blocks by default, apply repeated-tail cleanup regardless of finish reason; preserve raw output and report length stops",
+  "automatic_generation_retries": 0
+}

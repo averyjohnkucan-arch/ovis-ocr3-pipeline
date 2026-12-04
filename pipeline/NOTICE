@@ -1,0 +1,15 @@
+OvisOCR3 pipeline
+
+Based on the Ovis family source from ATH-MaaS and the ATH-MaaS/OvisOCR3
+model, tokenizer, task prompts and documentation. The model and the Ovis
+source are released under Apache License 2.0. Model files and their notices
+are distributed as separate registered release assets.
+
+The Markdown repeated-tail cleanup in ovisocr3_pipeline/postprocess.py is
+adapted from the pinned model card. The local converter, conservative native
+PDF extraction and ruled-table handling, model installer and host protocol
+are additions in this fork. The release manifest identifies the original
+revision and the SHA-256 of each redistributed model file.
+
+Ovis source: https://github.com/ATH-MaaS/Ovis/tree/e1916bf3cb0ca123e71ab173ff4463df5c3a71b5
+OvisOCR3 model: https://huggingface.co/ATH-MaaS/OvisOCR3/tree/5b252386ba615bd464a5a26597560eaba87dae5c

@@ -1,0 +1,32 @@
+--- a/document_ocr/runtime.py
++++ b/document_ocr/runtime.py
+@@ -68,2 +68,2 @@
+-MODEL_ID = "OvisOCR2" if OVIS else "DeepSeek-OCR-2"
+-MODEL_REVISION = ("cbdede82e048659b83310476ff807da825f8fe78" if OVIS else
++MODEL_ID = "OvisOCR3" if OVIS else "DeepSeek-OCR-2"
++MODEL_REVISION = ("5b252386ba615bd464a5a26597560eaba87dae5c" if OVIS else
+@@ -73 +73 @@
+-WEIGHT_SHA = ("9270560288656ece5cb3a6989001afcf5af8d223bceed4a423c33a008861d009" if OVIS else
++WEIGHT_SHA = ("aa2311c6b22b07cf3afe9aac6e8bcb02a2b19dd8671b2a91d0b144071577e600" if OVIS else
+--- a/document_ocr/ovis.py
++++ b/document_ocr/ovis.py
+@@ -1 +1 @@
+-"""Run the optional OvisOCR2 page parser through the local llama.cpp server."""
++"""Run the optional OvisOCR3 page parser through the local llama.cpp server."""
+@@ -29 +29 @@
+-                       'page_parser': 'OvisOCR2', 'figure_coordinates': '0 through 1000',
++                       'page_parser': 'OvisOCR3', 'figure_coordinates': '0 through 1000',
+--- a/runtime-support/models-ovis.json
++++ b/runtime-support/models-ovis.json
+@@ -22,3 +22,3 @@
+-      "repo": "ATH-MaaS/OvisOCR2",
+-      "revision": "cbdede82e048659b83310476ff807da825f8fe78",
+-      "directory": "models/ovis-ocr2-docs",
++      "repo": "ATH-MaaS/OvisOCR3",
++      "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
++      "directory": "models/ovis-ocr3-docs",
+@@ -33,2 +33,2 @@
+-          "bytes": 7945,
+-          "sha256": "f2510d6d02471c01a2808102da79cb47106963f18486f2ac05dd5c0b53fc1c7a"
++          "bytes": 27267,
++          "sha256": "43dd8104e1c78fe851f3b2954378dd8e3b6448bd2e8b02b0754611aca9a7e6b8"

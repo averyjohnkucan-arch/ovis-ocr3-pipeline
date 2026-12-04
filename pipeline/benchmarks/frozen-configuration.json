@@ -1,0 +1,23 @@
+{
+  "A": "Pinned upstream Python Quickstart, unchanged inference kwargs, official prompt and card Markdown postprocessing. Common API rolling timing is recorded separately.",
+  "B": "Historical custom application binary source archive with changed model identities/fingerprints and Ovis3 compatibility. Prompt, streaming loop guard, figure renderer, 240s deadline, recovery and review policy preserved.",
+  "hashes": {
+    "author_card": "43dd8104e1c78fe851f3b2954378dd8e3b6448bd2e8b02b0754611aca9a7e6b8",
+    "A_config": "88cea383a2466be46fad398f1fa808dffd780ae7ae8b5286eb8a767db43b7bd3",
+    "B_config": "0e0be3a27ee2adcf7c9354b746d8dadf30c0e6b736e07c8942fa70193163f6e5",
+    "A_sdk_driver": "cdc2f8bb7cd3820d99829196718abba6fc2bf0d6b49eb2f56da540d9bc33003d",
+    "A_model_module": "74ede98786635cfbae2684c7d97e0714d2dd3d44f6537cc12d7b36064f30e549",
+    "B_driver": "be71a193152d87a2bdcd69acf76bff2208c5f0d0d8b1c83e87ff11d81afe7a24",
+    "B_legacy_adapter": "c8b3cef946f0b74bc4f18b391ccdaca39f08af16f7ef011f1077ee1be8951b0f",
+    "common_rolling_driver_A": "16efdfecd8b4ba889b7cfab022bd4758d9a08e08240aa8942285f811639f2069",
+    "common_rolling_A_decode": "ffbad7a238893669917f8b35b78e4ec0cc6ba39844214727b8648dc5c810bfff",
+    "prompt_A_bytes": "dbf31d5899a86047ce0cd4d0d12cdc5616df1bea5d9a600b823098442c32997c",
+    "prompt_B_file": "d9beb1806c92bd13cd7933b500cbe6107bd7125fe9715febcc4f51f8ebe74e46",
+    "chart_prompt": "bb933216bdad5a81a3eca59e770bdb7d4b936ab85f97a2af6de5dd0890371f38",
+    "caption_prompt": "944bb410dbe17aa1cbe65f6acb14585053473e8a988b120f98c95d97a7e844de",
+    "development_registration": "4539268166af9f414b79a61a9dc1694a1db58d92700d108fba27cf86249df2c2"
+  },
+  "raw_prompt_equal": false,
+  "frozen_prior_to_comparison": true,
+  "settings_tuned_on_these_100": false
+}

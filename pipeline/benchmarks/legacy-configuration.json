@@ -1,0 +1,54 @@
+{
+  "input_application_sha256": "14c16609852234dc68d8d7085c0c370e956598bcce6f24fe016c1ea8031d6b20",
+  "changes": [
+    {
+      "path": "document_ocr/runtime.py",
+      "before": "aad679af050ef5afca6a4ef1732197e0e275423c42ee9b9584113d1c78bd4b46",
+      "after": "1828ec6527593d53f3830a1df9ef400e5d2668fe03e2136b4285b7adf1b3a414"
+    },
+    {
+      "path": "document_ocr/ovis.py",
+      "before": "2ac02c870a916a9a973328ee0ecf25d790cd63365c7e7a69ae8be50238f931ef",
+      "after": "c8b3cef946f0b74bc4f18b391ccdaca39f08af16f7ef011f1077ee1be8951b0f"
+    },
+    {
+      "path": "runtime-support/models-ovis.json",
+      "before": "e61700d9acb6ea27809e879163d49b56f070726ba2c2ba0c3376191ba72d5f4b",
+      "after": "5311fb0e3d1cd3678e137a81a3c8b2bfcb30568661490e7b59a11ca8f009c769"
+    }
+  ],
+  "weights": "aa2311c6b22b07cf3afe9aac6e8bcb02a2b19dd8671b2a91d0b144071577e600",
+  "page_workers": 16,
+  "profile": "adaptive",
+  "ocr_only": true,
+  "served_name": "OvisOCR3",
+  "repetition_penalty_on_detected_prose_loop": 1.1,
+  "vllm": "0.22.1",
+  "server_options": [
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--gpu-memory-utilization",
+    "0.78",
+    "--max-model-len",
+    "26000",
+    "--max-num-seqs",
+    "24",
+    "--max-num-batched-tokens",
+    "8192",
+    "--no-enable-prefix-caching",
+    "--mm-processor-cache-gb",
+    "0",
+    "--limit-mm-per-prompt",
+    "{\"image\":1}",
+    "--stream-interval",
+    "12",
+    "--generation-config",
+    "vllm",
+    "--gdn-prefill-backend",
+    "triton"
+  ],
+  "prompt_sha256": "de9617f877f6110d22adf1a6ba2a96221189dc246fb1fef161e408d37bff5267",
+  "metadata_note": "Before any predictions, restored the original separate GGUF registration and pinned the README and LICENSE for the OCR3 model identity. Only the BF16 server and original adaptive prompt are used for comparison B."
+}

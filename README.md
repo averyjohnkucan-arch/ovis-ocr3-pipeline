@@ -1,4 +1,9 @@
-# Ovis
+# OvisOCR3 pipeline
+
+Convert PDFs and images to Markdown on a local NVIDIA GPU. The pipeline exposes a persistent worker for host plugins, supports separate chart-data and figure-caption tasks, and downloads pinned model assets from this fork. The package and its installation guide are in `pipeline/`. [Install and convert](pipeline/README.md) · [Host protocol](pipeline/WORKER.md) · [Benchmark](pipeline/benchmarks/README.md) · [Releases](https://github.com/averyjohnkucan-arch/ovis-ocr3-pipeline/releases)
+
+## Upstream Ovis family
+
 <div align="center">
   <img src=docs/ovis_logo.png width="30%"/>
 </div>

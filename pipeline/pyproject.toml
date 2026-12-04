@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovisocr3-pipeline"
+version = "0.1.0"
+description = "Verified local OvisOCR3 OCR, chart parsing, and a persistent Markdown worker"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+inference = ["vllm==0.22.1", "Pillow==13.0.0", "PyMuPDF==2.0"]
+
+[project.scripts]
+ovisocr3 = "ovisocr3_pipeline.cli:main"
+
+[project.urls]
+Source = "https://github.com/averyjohnkucan-arch/ovis-ocr3-pipeline"
+Model = "https://huggingface.co/ATH-MaaS/OvisOCR3"
+
+[tool.setuptools]
+packages = ["ovisocr3_pipeline"]
+
+[tool.setuptools.package-data]
+ovisocr3_pipeline = ["*.json", "*.txt"]
