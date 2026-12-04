@@ -1,0 +1,13 @@
+{
+  "registered_before_ocr3_inference": true,
+  "primary_comparison": "A and B at the same end-to-end rolling 16-worker boundary. Also retain the authors' literal SDK and the original real OCR2 reference.",
+  "unit": "Two-pass page-averaged notebook values. Lower edit distances are better.",
+  "quality_review_trigger": {
+    "requires": ["95 percent paired source-group bootstrap interval excludes zero in the adverse direction", "point estimate exceeds the component's practical margin", "inspect raw output, ground truth and scoring alignment before changing inference"],
+    "practical_margins": {"overall":0.5,"formula":1.0,"table":1.0,"structure":1.0,"text":0.005,"order":0.01}
+  },
+  "completion_review_trigger": "Persistent incomplete or corrupted pages, or a failed labelled chart association, can prompt targeted investigation independent of the aggregate score.",
+  "selection": "Prefer the published OCR3 recipe when competing score differences remain inconclusive. Consider the customized method in areas with a reproducible advantage only after confirming on the preregistered development and reserved pages. Keep successful categories on their existing default.",
+  "speed": "Report cumulative completed pages divided by wall time with cold start excluded and separately shown. The application target is approximately one second per page and two seconds is acceptable. Hardware, percent completion and worker concurrency accompany every claim.",
+  "limits": "Small page-type groups and borderline isolated deltas are descriptive. These comparisons are local, not a full leaderboard submission."
+}
