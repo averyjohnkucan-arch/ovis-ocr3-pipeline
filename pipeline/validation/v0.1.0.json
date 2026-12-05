@@ -1,0 +1,68 @@
+{
+  "release": "https://github.com/averyjohnkucan-arch/ovis-ocr3-pipeline/releases/tag/v0.1.0",
+  "tested_source_commit": "b8ba6b2c598e48aa8b4efe545396c7141f314b43",
+  "profile": "card-rolling16",
+  "kind": "Standalone OCR pipeline consumed by host applications.",
+  "install_manifest_sha256": "d4187b48369744d997ff7b24a5035a9b65a6a67ca2710e735ec49b1a0f81500c",
+  "wheel_sha256": "f592b5e4c1ed947766f924d5f6f75cf3b44f65ef13c2eead948fdd982cef3372",
+  "verified_public_assets": 32,
+  "install_check": {
+    "python": "3.12",
+    "runtime_dependencies": "Installed the release lock into a fresh environment using previously downloaded distributions. The wheel, install manifest, model metadata, support archive and first model payload were downloaded from the public GitHub release.",
+    "registered_model_files": 37,
+    "model": {
+      "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+      "bytes": 1706030528,
+      "sha256": "aa2311c6b22b07cf3afe9aac6e8bcb02a2b19dd8671b2a91d0b144071577e600",
+      "md5": "69f7619ee2fd3b55b12ffec2788cf291",
+      "md5_origin": "locally computed"
+    },
+    "first_download": {
+      "prefix_sha256": "724cc865e9a7bf0862948f1f2df9340adef281ca5610b00e34d021f16128b29f",
+      "bytes_received_before_stop": 131072,
+      "stopped": true,
+      "asset": "ovisocr3-bf16.safetensors.part-001"
+    },
+    "resume": "Linked the existing verified original weight at the normal target filename, then reran the ordinary installer.",
+    "repeat_weight_payloads": 0,
+    "doctor": "verified model and CUDA; vLLM 0.22.1"
+  },
+  "gpu": {
+    "name": "NVIDIA RTX PRO 5000 Blackwell Generation Laptop GPU",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "driver": "595.99.02",
+    "exclusive": true,
+    "samples": 210,
+    "foreign_compute_processes": 0
+  },
+  "worker": {
+    "input": "image-only PDF, pipeline/examples/juniper-scan.pdf",
+    "markdown_file_written": true,
+    "sidecar_matches_markdown_sha256": true,
+    "receipt": {
+      "Juniper Library": true,
+      "4071": true,
+      "32": true,
+      "128.50": true
+    },
+    "complete": 1,
+    "chart": {
+      "title": "Quarterly deliveries",
+      "source": "Source: Sample ledger",
+      "x_title": "None",
+      "y_title": "Units",
+      "values": {
+        "East": "12",
+        "North": "27",
+        "West": "18"
+      }
+    },
+    "printed_x_axis": "Region",
+    "separate_figure_caption_completed": true,
+    "model_network": "offline"
+  },
+  "scope": "Functional release acceptance. The full exclusive performance and quality comparison remains pending."
+}
