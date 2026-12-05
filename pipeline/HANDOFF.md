@@ -2,6 +2,8 @@
 
 The GitHub release is the dependency boundary for a host. It supplies a small Python wheel, the Linux CUDA requirements lock, an install manifest, a model manifest, the model-support archive, 26 weight parts and SHA256SUMS. The model revision is independent of the source tag. Keep the registered Hugging Face revision and the upstream full-file SHA-256 with every model upgrade. The MD5 in the registration is an additional checksum calculated locally. [Model registration](ovisocr3_pipeline/model-assets.json) · [CLI setup](README.md) · [Host contract](WORKER.md)
 
+The released document profile is `card-rolling16`. Hosts can pin the wheel, model manifest and runtime requirements by SHA-256 from the same tag. The matched performance study remains in progress. Keep the same frozen inputs and evaluator for a future profile selection. [Release manifest](https://github.com/averyjohnkucan-arch/ovis-ocr3-pipeline/releases/download/v0.1.0/install-manifest.json)
+
 ## Rebuild or test
 
 1. Start from the release tag and use Python 3.12 on Linux x86-64. Install the pinned dependencies. The supported test machine has an RTX PRO 5000 Blackwell Laptop GPU with 24 GB of VRAM. The release lock keeps the compiler aligned with the CUDA 13.0 runtime headers. The first GPU request compiles kernels in the user's cache. [Toolchain verification](benchmarks/toolchain.json)

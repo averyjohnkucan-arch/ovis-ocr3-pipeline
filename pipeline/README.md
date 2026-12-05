@@ -2,6 +2,8 @@
 
 Convert a local PDF or image to Markdown with a persistent worker or a command-line tool. This fork packages ATH-MaaS's OvisOCR3 BF16 model, task prompts, tokenizer and processor at revision `5b252386ba615bd464a5a26597560eaba87dae5c`. Each model file has a checksum. The model installer fetches the registered files from this fork's GitHub release. [Release assets](https://github.com/averyjohnkucan-arch/ovis-ocr3-pipeline/releases/tag/v0.1.0) · [Original model card](https://huggingface.co/ATH-MaaS/OvisOCR3/tree/5b252386ba615bd464a5a26597560eaba87dae5c) · [Notices](NOTICE)
 
+Version 0.1.0 is a working baseline release. It uses the authors’ document prompt and decoding settings with a rolling queue of up to 16 pages. The full comparison against the custom pipeline is still in progress. On the bundled chart, the model read the three category values and missed the printed horizontal-axis title. [Worker protocol](WORKER.md) · [Maintainer handoff](HANDOFF.md)
+
 ## Install and convert
 
 Use Linux x86-64, Python 3.12 with venv, a C and C++ build toolchain, a CUDA-compatible NVIDIA GPU and driver, and an internet connection for first setup. The reference machine has a 24 GB RTX PRO 5000 Blackwell Laptop GPU. The Linux lock pins the CUDA 13.0 compiler, runtime headers, CRT and NVVM used by FlashInfer's first-start build. The worker locates the compiler and Ninja in its own virtual environment. The model file alone is 1,706,030,528 bytes. The PyTorch, CUDA and vLLM packages require additional disk space and may take longer to download than the weights.
